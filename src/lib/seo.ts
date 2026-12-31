@@ -6,7 +6,8 @@ export function createPageHead(opts: {
   description: string;
   ogImage?: string;
 }) {
-  const url = SITE.url + opts.path;
+  // The host answers /work with a redirect to /work/, so name the final address.
+  const url = SITE.url + (opts.path.endsWith("/") ? opts.path : opts.path + "/");
   const image = opts.ogImage || SITE.url + "/images/og-default.png";
 
   return {
